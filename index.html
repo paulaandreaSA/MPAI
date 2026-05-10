@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Survey</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #f0d080;
+      --gold-shine: #ffe680;
+      --black: #111111;
+      --ink: #1a1a1a;
+      --muted: #666;
+      --border: #d4c5a0;
+    }
+
+    body {
+      background: #fff;
+      font-family: 'Jost', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 30%, rgba(201,168,76,0.04) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 70%, rgba(201,168,76,0.04) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      max-width: 720px;
+      width: 100%;
+      padding: 60px 64px 52px;
+      box-shadow: 0 2px 40px rgba(0,0,0,0.06), 0 0 0 4px rgba(201,168,76,0.06);
+      animation: fadeUp 0.9s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card::before {
+      content: '';
+      display: block;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+      margin-bottom: 44px;
+      border-radius: 1px;
+    }
+
+    .card::after {
+      content: '';
+      display: block;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin-top: 44px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 5vw, 40px);
+      font-weight: 900;
+      color: var(--black);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      text-align: center;
+      animation: fadeUp 0.9s 0.15s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    .subtitle {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+      text-align: center;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      animation: fadeUp 0.9s 0.2s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      margin: 0 auto 32px;
+      animation: fadeUp 0.9s 0.25s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    .field {
+      animation: fadeUp 0.9s 0.35s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 16px 18px;
+      font-family: 'Jost', sans-serif;
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--ink);
+      resize: vertical;
+      line-height: 1.65;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+      background: #fefefe;
+      min-height: 160px;
+    }
+
+    textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.10);
+    }
+
+    .submit-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 14px;
+      animation: fadeUp 0.9s 0.5s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    button {
+      background: var(--black);
+      color: #fff;
+      border: none;
+      border-radius: 2px;
+      padding: 13px 32px;
+      font-family: 'Jost', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      background: #2a2a2a;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.14);
+    }
+
+    button:active { transform: translateY(0); }
+
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 32px 0 8px;
+      animation: fadeUp 0.7s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    .success-msg .check {
+      font-size: 36px;
+      margin-bottom: 16px;
+      display: block;
+      color: var(--gold);
+    }
+
+    .success-msg p {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: var(--black);
+      font-weight: 900;
+    }
+
+    .success-msg small {
+      display: block;
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    .footer-note {
+      max-width: 720px;
+      width: 100%;
+      margin-top: 28px;
+      text-align: center;
+      animation: fadeUp 0.9s 0.75s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    .footer-note p {
+      font-size: 11.5px;
+      font-weight: 400;
+      line-height: 1.75;
+      background: linear-gradient(90deg, var(--gold), var(--gold-shine), var(--gold-light), var(--gold));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 4s linear infinite;
+      letter-spacing: 0.02em;
+    }
+
+    @keyframes shimmer {
+      from { background-position: 0% center; }
+      to   { background-position: 200% center; }
+    }
+
+    @media (max-width: 560px) {
+      .card { padding: 40px 28px 36px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+
+    <h1>What health challenge are you currently facing and what is your solution?</h1>
+    <p class="subtitle">Mental &nbsp;·&nbsp; Emotional &nbsp;·&nbsp; Physical</p>
+
+    <div class="divider"></div>
+
+    <div class="field">
+      <textarea id="response" oninput="checkInput()"></textarea>
+    </div>
+
+    <div class="submit-row">
+      <button id="submitBtn" onclick="handleSubmit()" disabled>Submit Anonymously</button>
+    </div>
+
+    <div class="success-msg" id="successMsg">
+      <span class="check">✦</span>
+      <p>Your response has been received.</p>
+      <small>Thank you for your valuable contribution.</small>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <p>Your collaboration is of great value to us, as it enables the continued development of this important project<br>dedicated to advancing human health through the power of artificial intelligence.<br>We sincerely appreciate your time and attention.</p>
+  </div>
+
+  <script>
+    // ⚠️ Reemplaza esta URL con la que te da Google Apps Script al implementar
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbydLEINalsWiugeLBI7ZeitxZatiAtIBNG_HLRQiyWKgk--IyxxQS-2r7q3axChfKl9/exec";
+
+    function checkInput() {
+      const r = document.getElementById('response').value;
+      document.getElementById('submitBtn').disabled = r.trim().length < 5;
+    }
+
+    async function handleSubmit() {
+      const btn = document.getElementById('submitBtn');
+      const response = document.getElementById('response').value.trim();
+
+      if (!response) return;
+
+      btn.textContent = 'Sending…';
+      btn.disabled = true;
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ response })
+        });
+      } catch (e) {
+        // no-cors siempre lanza error de lectura, pero el POST sí llega
+      }
+
+      // Mostrar confirmación
+      document.querySelectorAll('.field, .submit-row, .divider, h1, .subtitle').forEach(el => {
+        el.style.transition = 'opacity 0.4s';
+        el.style.opacity = '0';
+        setTimeout(() => el.style.display = 'none', 400);
+      });
+      setTimeout(() => {
+        document.getElementById('successMsg').style.display = 'block';
+      }, 450);
+    }
+  </script>
+
+</body>
+</html>
